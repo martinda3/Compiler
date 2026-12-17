@@ -13,7 +13,7 @@ Pipeline target (same as the original):
 ## Phase 0 — Project skeleton
 - [x] Pick C++ standard — C++20 chosen (fix stale C++26 comment; -Wall -Wextra -Werror still to add)
 - [x] Choose build system — CMake with out-of-source `build/` dir; `helper` script for one-shot build
-- [ ] Directory layout: src/, include/, tests/, samples/, tools/ (src/ exists but empty; main.cpp at root)
+- [ ] Directory layout: src/, tests/, samples/, tools/ — src/ in use (`src/main.cpp`, `src/FileIO/`); tests/, samples/, tools/ still missing
 - [ ] Copy tools/jasmin.jar and old .tc/.j golden tests from master (`git checkout master -- tools/ test/ new_tests/`)
 - [ ] Test runner script: compile .tc → jasmin → java → diff against expected output
 - [ ] CI-ish habit: run tests after every phase
@@ -101,3 +101,11 @@ Pipeline target (same as the original):
   not force a full clean every run; project name HelloWorld → ToyC; add
   -Wall -Wextra -Werror; decide src/ layout; jasmin.jar + golden tests not
   yet copied from master; commit subjects drift from own `prefix:` style.
+- 2026-12-17 (later): Structure commit landed — `src/main.cpp` + `src/FileIO/`
+  (file.h/file.cpp), project renamed ToyCompiler, multi-file build solved by
+  listing every translation unit in `add_executable` (learned: headers declare,
+  the linker needs each .cpp actually compiled).
+- Still open from review: generated Makefile STILL TRACKED in git; in-source
+  strays still on disk (CMakeCache.txt, CMakeFiles/, Makefile,
+  cmake_install.cmake in root); file.h has no `#pragma once`; no
+  `target_include_directories`; no warning flags; helper shebang.
