@@ -1,7 +1,7 @@
 # CMake 3.22+ provides full C++20 compile feature support
 cmake_minimum_required(VERSION 3.22)
 
-project(HelloWorld LANGUAGES CXX)
+project(ToyCompiler LANGUAGES CXX)
 
 # Enforce the C++26 standard
 set(CMAKE_CXX_STANDARD 20)
@@ -11,4 +11,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Define the executable target and its source files
-add_executable(ToyC main.cpp)
+add_executable(ToyC
+    ./src/main.cpp
+    ./src/FileIO/file.cpp
+)
