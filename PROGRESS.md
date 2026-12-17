@@ -11,12 +11,13 @@ Pipeline target (same as the original):
               → JVM code generator → .j file → tools/jasmin.jar → .class → java
 
 ## Phase 0 — Project skeleton
-- [ ] Pick C++ standard (recommend C++17 or C++20) and enable -Wall -Wextra -Werror
-- [ ] Choose build system: CMake (recommended for learning) or Make
-- [ ] Directory layout: src/, include/, tests/, samples/, tools/
-- [ ] Copy tools/jasmin.jar and old .tc/.j golden tests from master
+- [x] Pick C++ standard — C++20 chosen (fix stale C++26 comment; -Wall -Wextra -Werror still to add)
+- [x] Choose build system — CMake with out-of-source `build/` dir; `helper` script for one-shot build
+- [ ] Directory layout: src/, include/, tests/, samples/, tools/ (src/ exists but empty; main.cpp at root)
+- [ ] Copy tools/jasmin.jar and old .tc/.j golden tests from master (`git checkout master -- tools/ test/ new_tests/`)
 - [ ] Test runner script: compile .tc → jasmin → java → diff against expected output
 - [ ] CI-ish habit: run tests after every phase
+- [ ] Housekeeping from review: untrack CMake-generated Makefile, delete in-source strays (CMakeCache.txt, CMakeFiles/, cmake_install.cmake, root Makefile/ToyC), shebang + chmod +x on helper, rename project(HelloWorld) → ToyC
 - Learning focus: header/source separation, namespaces, CMake targets vs old Makefile
 
 ## Phase 1 — Lexer
@@ -83,9 +84,20 @@ Pipeline target (same as the original):
 ## Decisions log
 - 2026-12-17: Rewrite on branch `cpp-rewrite` off `master`; old tree deleted in a
   wipe commit; `legacy-toyc` tag pins the last old-compiler state.
+- 2026-12-17: C++20 via CMake (Unix Makefiles generator). Out-of-source builds
+  only: `cmake -S . -B build`; clean = `rm -rf build`. Never bare `cmake .`.
+- 2026-12-17: `helper` script as the one-shot configure+build entry point.
 - Old-code reference points: lexer src/TClexer.cpp, grammar src/TCparser.cpp
   (rule comments match the course grammar), codegen src/JVM/, golden tests
   test/JVMpassed/ and new_tests/.
 
 ## Progress log
 - 2026-12-17: Branch created, tree wiped, checklist started. Nothing implemented yet.
+- 2026-12-17: Wipe committed (`Fresh start:`) and `Initial build system` commit
+  landed: CMakeLists (ToyC target, C++20), main.cpp hello world, .gitignore,
+  helper script. `cmake --build build && ./build/ToyC` works.
+- Review findings pending: CMake-generated Makefile was committed (untrack +
+  delete root in-source strays); helper needs shebang/execute bit and should
+  not force a full clean every run; project name HelloWorld → ToyC; add
+  -Wall -Wextra -Werror; decide src/ layout; jasmin.jar + golden tests not
+  yet copied from master; commit subjects drift from own `prefix:` style.
