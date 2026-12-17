@@ -1,0 +1,6 @@
+echo "## Deleting build dir"
+rm -rf build/
+echo "## Configuring build"
+cmake -S . -B build
+echo "## Building ToyC"
+cmake --build build

@@ -1,0 +1,31 @@
+# Build directories (out-of-source builds)
+build/
+out/
+cmake-build-*/
+
+# CMake generated files (in case someone runs cmake in the root folder)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+
+# Compiled binaries and libraries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Common IDE / Editor folders (Ubuntu / Linux)
+.vscode/
+.idea/
+.cache/
+
+#binary
+ToyC
