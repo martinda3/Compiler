@@ -76,8 +76,11 @@ void tokenGenerator(std::string input) {
 
     std::regex dcomment("//.*");
     std::string b = std::regex_replace(a, dcomment,  "");
+
+    std::regex bcomment(R"(/\*[\s\S]*?\*/)");
+    std::string c = std::regex_replace(b, bcomment,  "");
     /* while (comments) {
         std::tie(comments, input) = stage1(input);
     } */
-    std::cout << b << std::endl;
+    std::cout << c << std::endl;
 }
