@@ -3,6 +3,10 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <iostream>
+#include <iterator>
+#include <regex>
+#include <string>
 
 #include "token.h"
 
@@ -67,8 +71,13 @@ std::tuple<bool, std::string> stage1(std::string input) {
 
 void tokenGenerator(std::string input) {
     bool comments = true;
-    while (comments) {
+    std::regex icomment("//(.*?)\\n");
+    std::string a = std::regex_replace(input, icomment, "\n");
+
+    std::regex dcomment("//.*");
+    std::string b = std::regex_replace(a, dcomment,  "");
+    /* while (comments) {
         std::tie(comments, input) = stage1(input);
-    }
-    std::cout << input << std::endl;
+    } */
+    std::cout << b << std::endl;
 }
