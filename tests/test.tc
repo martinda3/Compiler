@@ -1,2 +1,19 @@
+d
+s
+// this is a test
+d
+/*fsdlkfd */
+
+
+/* fjsalfkjasdf
+sfkjlsdflskdjf
+sdklfjsdflkj*/
+
 int x;
 x = 1;
+
+void main (void) {
+	printf("%d \n", x);
+}
+
+/*fsdlkfd */

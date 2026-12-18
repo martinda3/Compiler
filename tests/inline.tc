@@ -1,0 +1,13 @@
+d
+s
+// this is a test
+d
+
+int x;
+x = 1;
+
+void main (void) {
+	printf("%d \n", x);
+}
+
+

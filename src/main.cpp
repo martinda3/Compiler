@@ -1,6 +1,7 @@
 #include <iostream>
 
 #include "FileIO/file.h"
+#include "Tokenizer/token.h"
 
 #define VERSION "0.0.0"
 #define BAD_USAGE 0
@@ -10,17 +11,26 @@
 #define TOKENIZE 4
 #define ABSTRACT 5
 #define GENERATE 6
+#define BAD_INPUT 7
+
+#define SUB_STR_NA std::string::npos
 
 void usage(int msg);
 
 int main(int argc, char* argv[]) {
 
     usage(WELCOME);
+    std::string content;
 
     switch (argc) {
         case 2:
             usage(PARSE);
-            openFile(argv[1]);
+            content = openFile(argv[1]);
+            if (content.empty()) {
+                usage(BAD_INPUT);
+                return -1;
+            }
+            /* std::cout << content << std::endl; */
             break;
         default:
             usage(BAD_USAGE);
@@ -28,6 +38,7 @@ int main(int argc, char* argv[]) {
     }
 
     usage(TOKENIZE);
+    stage1(content);
     usage(ABSTRACT);
     usage(GENERATE);
 
@@ -60,6 +71,9 @@ void usage(int msg) {
             break;
         case 6: /* Stage Parse Input */
             std::cout << std::endl << " -> Generate JVM Byte Code <-"<< std::endl;
+            break;
+        case 7: /* Stage Parse Input */
+            std::cout << std::endl << " File is invalid"<< std::endl;
             break;
         default:
             std::cout << "Unknown Message" << std::endl;

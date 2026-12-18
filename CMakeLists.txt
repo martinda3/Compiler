@@ -14,4 +14,5 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(ToyC
     ./src/main.cpp
     ./src/FileIO/file.cpp
+    ./src/Tokenizer/token.cpp
 )

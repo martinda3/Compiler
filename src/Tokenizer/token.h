@@ -1,0 +1,1 @@
+void stage1(std::string input);
