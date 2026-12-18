@@ -38,7 +38,7 @@ int main(int argc, char* argv[]) {
     }
 
     usage(TOKENIZE);
-    stage1(content);
+    tokenGenerator(content);
     usage(ABSTRACT);
     usage(GENERATE);
 
