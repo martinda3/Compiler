@@ -13,11 +13,12 @@ Pipeline target (same as the original):
 ## Phase 0 — Project skeleton
 - [x] Pick C++ standard — C++20 chosen (fix stale C++26 comment; -Wall -Wextra -Werror still to add)
 - [x] Choose build system — CMake with out-of-source `build/` dir; `helper` script for one-shot build
-- [ ] Directory layout: src/, tests/, samples/, tools/ — src/ in use (`src/main.cpp`, `src/FileIO/`); tests/, samples/, tools/ still missing
+- [ ] Directory layout: src/, tests/, samples/, tools/ — src/ in use (`src/main.cpp`, `src/FileIO/`), tests/ exists with one starter `test.tc`; samples/, tools/ still missing
 - [ ] Copy tools/jasmin.jar and old .tc/.j golden tests from master (`git checkout master -- tools/ test/ new_tests/`)
 - [ ] Test runner script: compile .tc → jasmin → java → diff against expected output
 - [ ] CI-ish habit: run tests after every phase
-- [ ] Housekeeping from review: untrack CMake-generated Makefile, delete in-source strays (CMakeCache.txt, CMakeFiles/, cmake_install.cmake, root Makefile/ToyC), shebang + chmod +x on helper, rename project(HelloWorld) → ToyC
+- [x] Housekeeping (partial): project renamed (ToyCompiler / target ToyC), .gitignore covers in-source strays
+- [ ] Still open: untrack CMake-generated root Makefile, delete on-disk strays (CMakeCache.txt, CMakeFiles/, root Makefile, cmake_install.cmake), shebang + chmod +x on helper, add -Wall -Wextra -Werror, fix stale "C++26" comment in CMakeLists
 - Learning focus: header/source separation, namespaces, CMake targets vs old Makefile
 
 ## Phase 1 — Lexer
@@ -105,7 +106,27 @@ Pipeline target (same as the original):
   (file.h/file.cpp), project renamed ToyCompiler, multi-file build solved by
   listing every translation unit in `add_executable` (learned: headers declare,
   the linker needs each .cpp actually compiled).
-- Still open from review: generated Makefile STILL TRACKED in git; in-source
-  strays still on disk (CMakeCache.txt, CMakeFiles/, Makefile,
-  cmake_install.cmake in root); file.h has no `#pragma once`; no
-  `target_include_directories`; no warning flags; helper shebang.
+- 2026-12-18: Two WIP commits landed on the driver/pipeline front. `main.cpp`
+  now parses argv (welcome banner, usage, staged pipeline notices: Parse →
+  Tokens → AST → JVM → Goodbye) and `src/FileIO/file.cpp` adds `openFile()`:
+  `.tc` extension check, existence check, dump file contents. Verified
+  `./build/ToyC tests/test.tc` prints the source through the stage banners.
+  `tests/test.tc` (starter `int x; x = 1;`) added. Project renamed
+  ToyCompiler with target ToyC.
+- 2026-12-18 review, new findings:
+  - `file.h`: no `#pragma once`; declares `std::string` without
+    `#include <string>` (works only because includers pull it in first);
+    `SUB_STR_NA` macro leaks into every includer; consider namespace ToyC.
+  - `openFile()`: `find(".tc")` matches the substring anywhere — `x.tcx`
+    or `notes.tc.bak` pass; check suffix instead
+    (`std::filesystem::path(f).extension() == ".tc"`). Return codes
+    inconsistent (-1 vs 1) and `main` ignores them entirely.
+  - `main()`: bad-usage path still prints the stage banners + Goodbye
+    instead of returning; all stage `case` comments say "Stage Parse Input".
+  - CMakeLists still says "Enforce the C++26 standard" (it's C++20);
+    no `-Wall -Wextra -Werror` yet.
+- Still open from earlier review: generated root Makefile STILL TRACKED in
+  git; in-source strays still on disk (CMakeCache.txt, CMakeFiles/, Makefile,
+  cmake_install.cmake in root); no `target_include_directories` (the two
+  include styles, `"file.h"` vs `"FileIO/file.h"`, work by includer-relative
+  luck); helper still lacks shebang and execute bit.
