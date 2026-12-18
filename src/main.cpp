@@ -2,25 +2,67 @@
 
 #include "FileIO/file.h"
 
-void usage(void);
+#define VERSION "0.0.0"
+#define BAD_USAGE 0
+#define WELCOME 1
+#define BYE 2
+#define PARSE 3
+#define TOKENIZE 4
+#define ABSTRACT 5
+#define GENERATE 6
+
+void usage(int msg);
 
 int main(int argc, char* argv[]) {
 
+    usage(WELCOME);
+
     switch (argc) {
         case 2:
-            std::cout << "User Passed " << argv[1] << std::endl;
-            testfunction();
+            usage(PARSE);
             openFile(argv[1]);
             break;
         default:
-            usage();
+            usage(BAD_USAGE);
             break;
     }
 
+    usage(TOKENIZE);
+    usage(ABSTRACT);
+    usage(GENERATE);
+
+    usage(BYE);
     return 0;
 }
 
-void usage(void) {
-    std::cout << "ToyC - Toy Compiler to generate C into Java Byte Code" << std::endl << std::endl << "Usage:"<< std::endl;
-    std::cout << "./ToyC FilePath.tc" << std::endl;
+void usage(int msg) {
+    switch (msg) {
+        case 0: /* Bad Usage */
+            std::cout << "ToyC - Toy Compiler to generate C into Java Byte Code" << std::endl << std::endl << "Usage:"<< std::endl;
+            std::cout << "./ToyC FilePath.tc" << std::endl;
+            break;
+        case 1: /* Welcome */
+            std::cout << std::endl << "*****************************************" << std::endl;
+            std::cout << "* Welcome to ToyC Cross Compiler v" << VERSION << " *" << std::endl;
+            std::cout<< "*****************************************" << std::endl << std::endl ;
+            break;
+        case 2: /* Bye */
+            std::cout << std::endl << "Goodbye"<< std::endl;
+            break;
+        case 3: /* Stage Parse Input */
+            std::cout << std::endl << " -> Parsing Input <-"<< std::endl;
+            break;
+        case 4: /* Stage Parse Input */
+            std::cout << std::endl << " -> Generate Tokens <-"<< std::endl;
+            break;
+        case 5: /* Stage Parse Input */
+            std::cout << std::endl << " -> Generate Abstract Syntax <-"<< std::endl;
+            break;
+        case 6: /* Stage Parse Input */
+            std::cout << std::endl << " -> Generate JVM Byte Code <-"<< std::endl;
+            break;
+        default:
+            std::cout << "Unknown Message" << std::endl;
+            break;
+    }
 }
